@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Socios{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>📖 Socios</h1>
+    <a href="{% url 'app_socio:socio_create' %}" class="btn btn-primary">+ Nuevo Socio</a>
+</div>
+
+{% if socios %}
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Cédula</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Socio desde</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio.cedula_socio }}</td>
+            <td>{{ socio.nombre_socio }}</td>
+            <td>{{ socio.apellido_socio }}</td>
+            <td>{{ socio.email_socio }}</td>
+            <td>{{ socio.telefono_socio }}</td>
+            <td>{{ socio.fecha_registro }}</td>
+            <td>
+                <a href="{% url 'app_socio:socio_edit' socio.pk %}" class="btn btn-sm btn-warning">✏️ Editar</a>
+                <a href="{% url 'app_socio:socio_delete' socio.pk %}" class="btn btn-sm btn-danger">🗑️ Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+    No hay socios registrados. <a href="{% url 'app_socio:socio_create' %}">Registre el primer socio</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+<!-- loans/templates/loans/prestamo_list.html -->
+{% extends 'base.html' %}
+
+{% block title %}Préstamos{% endblock %}
+
+{% block content %}
+<h1>🔄 Préstamos</h1>
+
+<!-- Botón para nuevo préstamo -->
+<div class="mb-3">
+    <a href="{% url 'app_prestamo:prestamo_create' %}" class="btn btn-primary">+ Nuevo Préstamo</a>
+</div>
+
+<!-- Préstamos Activos -->
+<div class="card mb-4">
+    <div class="card-header bg-warning">
+        <h3>📌 Préstamos Activos</h3>
+    </div>
+    <div class="card-body">
+        {% if prestamos_activos %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Libro</th>
+                    <th>Socio</th>
+                    <th>Fecha Préstamo</th>
+                    <th>Fecha Límite</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prestamo in prestamos_activos %}
+                <tr>
+                    <td>{{ prestamo.libro.titulo }}</td>
+                    <td>{{ prestamo.socio.nombre_socio }} {{ prestamo.socio.apellido_socio }}</td>
+                    <td>{{ prestamo.fecha_prestamo|date:"d/m/Y H:i" }}</td>
+                    <td>{{ prestamo.fecha_limite|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'app_prestamo:prestamo_return' prestamo.pk %}" class="btn btn-sm btn-success">📖
+                            Devolver</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay préstamos activos.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Historial de Préstamos Devueltos -->
+<div class="card">
+    <div class="card-header bg-secondary text-white">
+        <h3>📜 Historial de Préstamos Devueltos</h3>
+    </div>
+    <div class="card-body">
+        {% if prestamos_devueltos %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Libro</th>
+                    <th>Socio</th>
+                    <th>Fecha Préstamo</th>
+                    <th>Fecha Devolución</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prestamo in prestamos_devueltos %}
+                <tr>
+                    <td>{{ prestamo.libro.titulo }}</td>
+                    <td>{{ prestamo.socio.nombre_socio }} {{ prestamo.socio.apellido_socio }}</td>
+                    <td>{{ prestamo.fecha_prestamo|date:"d/m/Y H:i" }}</td>
+                    <td>{{ prestamo.fecha_entrega|date:"d/m/Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay préstamos devueltos registrados.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
